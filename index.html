@@ -51,7 +51,7 @@
 
         <div class="form-box">
             <h3>Bokningsförfrågan julafton</h3>
-            <p>Pris från 850 kr per besök (ca 20 min). Antalet tider i Uppsala är begränsat och platserna fylls upp snabbt. Skicka din förfrågan idag!</p>
+            <p><strong>Status just nu:</strong> Tiden efter Kalle Anka (16:00–18:00) är nu <strong>fullbokad</strong>, men det finns fortfarande platser kvar på förmiddagen och kvällen! Säkra din tid idag.</p>
             
             <form name="tomtebokning" method="POST" action="/tack.html" netlify>
                 <input type="hidden" name="form-name" value="tomtebokning" />
@@ -96,7 +96,7 @@
     <select id="tid" name="tid" required>
         <option value="" disabled selected>Välj tidsfönster...</option>
         <option value="Förmiddag (11:00 - 14:30) - 1000 kr">Förmiddag / Före Kalle Anka (11:00 - 15:00) — 1000 kr</option>
-        <option value="Efter Kalle Anka (16:00 - 18:00) - 1400 kr">Efter Kalle Anka / Prime time (16:00 - 18:00) — 1400 kr</option>
+        <option value="Efter Kalle Anka (16:00 - 18:00) - 1400 kr" disabled>Efter Kalle Anka / Prime time (16:00 - 18:00) — FULLBOKAT</option>
         <option value="Kväll (18:00 - 20:00) - 1000 kr">Kväll (18:00 - 20:00) — 1000 kr</option>
         <option value="Flexibel tid - 850 kr">Flexibel tid (Tomten föreslår tid utifrån rutt) — 850 kr</option>
     </select>
