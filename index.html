@@ -76,20 +76,38 @@
                     <input type="text" id="adress" name="adress" required placeholder="Storgatan 12">
                 </div>
 
-                <div class="form-group">
-                    <label for="stadsdel">Stadsdel / Område i Uppsala</label>
-                    <select id="stadsdel" name="stadsdel" required>
-                        <option value="" disabled selected>Välj område...</option>
-                        <option value="Luthagen/Eriksberg">Luthagen / Eriksberg</option>
-                        <option value="Flogsta/Ekeby">Flogsta / Ekeby</option>
-                        <option value="Svartbäcken/Nyby">Svartbäcken / Nyby</option>
-                        <option value="Gränby/Salabacke">Gränby / Sala backe</option>
-                        <option value="Kvarngärdet/Centrum">Kvarngärdet / Centrum</option>
-                        <option value="Gottsunda/Valsätra">Gottsunda / Valsätra</option>
-                        <option value="Sunnersta/Ulleråker">Sunnersta / Ulleråker</option>
-                        <option value="Övrigt">Övriga delar av Uppsala (ange i meddelande)</option>
-                    </select>
-                </div>
+<!-- Antal barn -->
+<div class="form-group">
+    <label for="antal_barn">Antal barn vid besöket</label>
+    <input type="number" id="antal_barn" name="antal_barn" min="1" max="15" required placeholder="T.ex. 2">
+</div>
+
+<!-- Husdjur i hemmet -->
+<div class="form-group">
+    <label>Finns det husdjur i hemmet? (Kryssa i de som stämmer)</label>
+    <div style="margin-top: 0.4rem;">
+        <label style="font-weight: normal; display: inline-block; margin-right: 1rem;">
+            <input type="checkbox" name="husdjur" value="Hund(ar)"> Hund(ar)
+        </label>
+        <label style="font-weight: normal; display: inline-block; margin-right: 1rem;">
+            <input type="checkbox" name="husdjur" value="Katt(er)"> Katt(er)
+        </label>
+        <label style="font-weight: normal; display: inline-block;">
+            <input type="checkbox" name="husdjur" value="Annat husdjur"> Annat husdjur
+        </label>
+    </div>
+</div>
+
+<!-- Gratis godis från tomten -->
+<div class="form-group">
+    <label for="godis">Tomten bjuder på en liten godispåse till barnen – går det bra?</label>
+    <select id="godis" name="godis">
+        <option value="Ja, utan allergier" selected>Ja tack! (Inga allergier)</option>
+        <option value="Ja, men se allergi i meddelande">Ja tack, men det finns allergier (jag skriver nedan)</option>
+        <option value="Nej tack">Nej tack, vi hoppar över godiset</option>
+    </select>
+</div>
+
 
 <div class="form-group">
     <label for="tid">Önskat tidsintervall på julafton (ca 20 min besök)</label>
