@@ -27,6 +27,9 @@
         .feature-card { background: #f9f9f9; padding: 1.5rem; border-radius: 6px; border: 1px solid #eee; }
         .info-box { background: #f5f5f5; border-radius: 6px; padding: 1.5rem; margin-top: 2rem; font-size: 0.95rem; }
         footer { text-align: center; padding: 2rem; background: #222; color: #ccc; font-size: 0.9rem; margin-top: 4rem; }
+        .barn-falt { display: none; background: #f9f9f9; padding: 1rem; border-radius: 6px; border: 1px solid #eee; margin-bottom: 1rem; }
+        .barn-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 0.5rem; }
+        .barn-falt h4 { margin: 0 0 0.5rem 0; font-size: 0.95rem; color: #b30000; }
     </style>
 </head>
 <body>
@@ -51,7 +54,7 @@
         <div class="form-box">
             <h3>Skriv till tomten</h3>
             <p>Nu är Tomten och Nissarna på NordPolen och laddar upp för nästa julafton. Bokningsformuläret är stängt, men du kan skicka ett meddelande till tomten. Bokningsformuläret öppnar i mitten av november.</p>
-            
+        </div>    
 
 <!--            
             <form name="meddelande" method="POST" action="/tack.html" netlify>
@@ -96,81 +99,72 @@
                 </div>
 
     <!-- 1. Välj antal barn  -->
-    <div>
-        <label for="antal-barn" class="block text-sm font-semibold mb-2">Antal barn vid firandet</label>
-        <select id="antal-barn" name="antal-barn" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white">
-            <option value="">Välj antal...</option>
-            <option value="1">1 barn</option>
-            <option value="2">2 barn</option>
-            <option value="3">3 barn</option>
-            <option value="4">4 barn</option>
-            <option value="5">5 barn</option>
-            <option value="6">6 barn</option>
-        </select>
-    </div>
+<div class="form-group">
+    <label for="antal-barn">Antal barn på julafton</label>
+    <select id="antal-barn" name="antal-barn" required>
+        <option value="" disabled selected>Välj antal...</option>
+        <option value="1">1 barn</option>
+        <option value="2">2 barn</option>
+        <option value="3">3 barn</option>
+        <option value="4">4 barn</option>
+        <option value="5">5 barn</option>
+        <option value="6">6 barn</option>
+    </select>
+</div>
 
     <!-- 2. Behållare för barnens fält (visas automatiskt) -->
-    <div id="barn-container" class="space-y-4">
-        
-        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="1">
-            <h4 class="font-bold text-sm text-slate-700">Barn 1</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input type="text" name="barn_1_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_1_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_1_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-            </div>
+<div id="barn-container">
+    <div class="barn-falt" data-barn="1">
+        <h4>Barn 1</h4>
+        <div class="barn-grid">
+            <input type="text" name="barn_1_namn" placeholder="Namn">
+            <input type="text" name="barn_1_alder" placeholder="Ålder">
+            <input type="text" name="barn_1_intresse" placeholder="Intresse / önskemål">
         </div>
-
-        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="2">
-            <h4 class="font-bold text-sm text-slate-700">Barn 2</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input type="text" name="barn_2_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_2_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_2_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-            </div>
-        </div>
-
-        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="3">
-            <h4 class="font-bold text-sm text-slate-700">Barn 3</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input type="text" name="barn_3_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_3_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_3_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-            </div>
-        </div>
-
-        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="4">
-            <h4 class="font-bold text-sm text-slate-700">Barn 4</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input type="text" name="barn_4_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_4_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_4_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-            </div>
-        </div>
-
-        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="5">
-            <h4 class="font-bold text-sm text-slate-700">Barn 5</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input type="text" name="barn_5_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_5_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_5_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-            </div>
-        </div>
-
-        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="6">
-            <h4 class="font-bold text-sm text-slate-700">Barn 6</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <input type="text" name="barn_6_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_6_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-                <input type="text" name="barn_6_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
-            </div>
-        </div>
-
     </div>
+    <div class="barn-falt" data-barn="2">
+        <h4>Barn 2</h4>
+        <div class="barn-grid">
+            <input type="text" name="barn_2_namn" placeholder="Namn">
+            <input type="text" name="barn_2_alder" placeholder="Ålder">
+            <input type="text" name="barn_2_intresse" placeholder="Intresse / önskemål">
+        </div>
+    </div>
+        <div class="barn-falt" data-barn="3">
+        <h4>Barn 3</h4>
+        <div class="barn-grid">
+            <input type="text" name="barn_3_namn" placeholder="Namn">
+            <input type="text" name="barn_3_alder" placeholder="Ålder">
+            <input type="text" name="barn_3_intresse" placeholder="Intresse / önskemål">
+        </div>
+    </div>
+        <div class="barn-falt" data-barn="4">
+        <h4>Barn 4</h4>
+        <div class="barn-grid">
+            <input type="text" name="barn_4_namn" placeholder="Namn">
+            <input type="text" name="barn_4_alder" placeholder="Ålder">
+            <input type="text" name="barn_4_intresse" placeholder="Intresse / önskemål">
+        </div>
+    </div>
+        <div class="barn-falt" data-barn="5">
+        <h4>Barn 5</h4>
+        <div class="barn-grid">
+            <input type="text" name="barn_5_namn" placeholder="Namn">
+            <input type="text" name="barn_5_alder" placeholder="Ålder">
+            <input type="text" name="barn_5_intresse" placeholder="Intresse / önskemål">
+        </div>
+    </div>
+        <div class="barn-falt" data-barn="6">
+        <h4>Barn 6</h4>
+        <div class="barn-grid">
+            <input type="text" name="barn_6_namn" placeholder="Namn">
+            <input type="text" name="barn_6_alder" placeholder="Ålder">
+            <input type="text" name="barn_6_intresse" placeholder="Intresse / önskemål">
+        </div>
+    </div>
+</div>
 
 
-
-/* Husdjur i hemmet */
 <div class="form-group">
     <label>Finns det husdjur i hemmet? (Kryssa i de som stämmer)</label>
     <div style="margin-top: 0.4rem;">
@@ -186,7 +180,6 @@
     </div>
 </div>
 
-/* Gratis godis från tomten */
 <div class="form-group">
     <label for="godis">Tomten bjuder på en liten godispåse till familjen – går det bra?</label>
     <select id="godis" name="godis" required>
@@ -198,7 +191,6 @@
     </select>
 </div>
 
- /* Extra liten klapp (spel, målarbok etc.) */
 <div class="form-group">
     <label for="extra_klapp">Ibland har Tomten med sig ett litet extra paket till barnen – går det bra?</label>
     <select id="extra_klapp" name="extra_klapp" required>
@@ -214,13 +206,19 @@
     <label for="tid">Önskat tidsintervall på julafton (ca 20 min besök)</label>
     <select id="tid" name="tid" required>
         <option value="" disabled selected>Välj tidsfönster...</option>
-        <option value="Förmiddag (09:00 - 12:00) - 1200 kr">Förmiddag (9:00-12:00)</option>
-        <option value="Tidig eftermiddag (12:00 - 15:00) - 1200 kr">Tidig eftermiddag (12:00-15:00)</option>
-        <option value="Under Kalle Anka (15:00 - 16:00) - 1200 kr">Under Kalle Anka (15:00-16:00)</option>
-        <option value="Efter Kalle Anka (16:00 - 18:00) - 2000 kr">Efter Kalle Anka</option>
-        <option value="Kväll (18:00 - 20:00) - 1500 kr">Kväll (18:00 - 20:00) — 1500 kr</option>
-        <option value="Flexibel tid - 1000 kr">Flexibel tid - 1 000 kr (Anpassar efter rutt och era önskemål) </option>
+        <option value="Flexibel tid - 1000 kr">Flexibel tid – 1 000 kr (Anpassar efter rutt och era önskemål)</option>
+        <option value="Förmiddag (09:00 - 12:00) - 1200 kr">Förmiddag (9:00–12:00) – 1 200 kr</option>
+        <option value="Tidig eftermiddag (12:00 - 15:00) - 1200 kr">Tidig eftermiddag (12:00–15:00) – 1 200 kr</option>
+        <option value="Under Kalle Anka (15:00 - 16:00) - 1000 kr">Under Kalle Anka (15:00–16:00) – 1 000 kr</option>
+        <option value="Efter Kalle Anka (16:00 - 18:00) - 2000 kr">Efter Kalle Anka (16:00–18:00) – 2 000 kr</option>
+        <option value="Kväll (18:00 - 19:30) - 1500 kr">Kväll (18:00–19:30) – 1 500 kr</option>
     </select>
+</div>
+
+<div class="form-group">
+    <label style="font-weight: normal; cursor: pointer;">
+        <input type="checkbox" name="tidigare_kund" value="Ja (200 kr rabatt)"> Jag har bokat tomten tidigare (ger 200 kr rabatt)
+    </label>
 </div>
 
                 <div class="form-group">
@@ -250,7 +248,7 @@
 
         <div class="info-box">
             <h3>💡 Bra att veta inför besöket</h3>
-            <p><strong>Trygg bokning:</strong> Dagen före julafton hör jag av mig via telefon eller sms för att stämma av de sista detaljerna, såsom var säcken lämnas och om det är något särskilt jag bör veta om barnen.</p>
+            <p><strong>Trygg bokning:</strong> Dagen före julafton hör jag av mig via sms för att stämma av de sista detaljerna, såsom var säcken lämnas och om det är något särskilt jag bör veta om barnen.</p>
             <p><strong>F-skatt & Betalning:</strong> Jag innehar F-skatt. I priset ingår moms och skatt betalas på alla inkomster. Betalning sker smidigast via Swish efter besöket, men faktura kan utfärdas vid önskemål.</p>
         </div>
     </div>
@@ -263,15 +261,9 @@
 <script>
     document.getElementById('antal-barn').addEventListener('change', function() {
         const antal = parseInt(this.value) || 0;
-        const allaBarnFalt = document.querySelectorAll('.barn-falt');
-        
-        allaBarnFalt.forEach(falt => {
-            const barnNummer = parseInt(falt.getAttribute('data-barn'));
-            if (barnNummer <= antal) {
-                falt.classList.remove('hidden');
-            } else {
-                falt.classList.add('hidden');
-            }
+        document.querySelectorAll('.barn-falt').forEach(falt => {
+            const nr = parseInt(falt.getAttribute('data-barn'));
+            falt.style.display = (nr <= antal) ? 'block' : 'none';
         });
     });
 </script>
