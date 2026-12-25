@@ -50,8 +50,10 @@
 
         <div class="form-box">
             <h3>Skriv till tomten</h3>
-            <p>Nu laddar tomten för nästa julafton. Bokningsformuläret är stängt, men du kan skicka ett meddelande till tomten. Bokningsformuläret öppnar i mitten av november.</p>
+            <p>Nu är Tomten och Nissarna på NordPolen och laddar upp för nästa julafton. Bokningsformuläret är stängt, men du kan skicka ett meddelande till tomten. Bokningsformuläret öppnar i mitten av november.</p>
             
+
+<!--            
             <form name="meddelande" method="POST" action="/tack.html" netlify>
                 <input type="hidden" name="form-name" value="tomtebokning" />
                 
@@ -63,8 +65,9 @@
                 <button type="submit" class="btn">Skicka fråga till Tomten</button>
             </form>
         </div>
+-->
         
-<!-- 
+ 
         <div class="form-box">
             <h3>Bokningsförfrågan julafton</h3>
             <p><strong>Status just nu:</strong> Tomtens schema för julafton är nu <strong>helt fullbokat</strong>! Du är varmt välkommen att skicka in en intresseanmälan till min reservlista nedan (1 000 kr) – om en familj skulle behöva lämna återbud hör jag av mig till dig direkt om din adress passar in i rutten.</p>
@@ -93,10 +96,23 @@
                 </div>
 
 /* Antal barn */
-<div class="form-group">
-    <label for="antal_barn">Antal barn vid besöket</label>
-    <input type="number" id="antal_barn" name="antal_barn" min="1" max="15" required placeholder="T.ex. 2">
-</div>
+/* 3. Script som visar rätt antal barn */
+<script>
+    document.getElementById('antal-barn').addEventListener('change', function() {
+        const antal = parseInt(this.value) || 0;
+        const allaBarnFalt = document.querySelectorAll('.barn-falt');
+        
+        allaBarnFalt.forEach(falt => {
+            const barnNummer = parseInt(falt.getAttribute('data-barn'));
+            if (barnNummer <= antal) {
+                falt.classList.remove('hidden');
+            } else {
+                falt.classList.add('hidden');
+            }
+        });
+    });
+</script>
+
 
 /* Husdjur i hemmet */
 <div class="form-group">
@@ -142,10 +158,12 @@
     <label for="tid">Önskat tidsintervall på julafton (ca 20 min besök)</label>
     <select id="tid" name="tid" required>
         <option value="" disabled selected>Välj tidsfönster...</option>
-        <option value="Förmiddag (11:00 - 14:30) - 1000 kr" disabled>Förmiddag / Före Kalle Anka (11:00 - 15:00) — 1000 kr - FULLBOKAT</option>
-        <option value="Efter Kalle Anka (16:00 - 18:00) - 1400 kr" disabled>Efter Kalle Anka / Prime time (16:00 - 18:00) - FULLBOKAT</option>
-        <option value="Kväll (18:00 - 20:00) - 1000 kr" disabled>Kväll (18:00 - 20:00) — 1000 kr - FULLBOKAT</option>
-        <option value="Reservlista vid återbud - 1000 kr">Reservlista vid eventuellt återbud — 1 000 kr</option>
+        <option value="Förmiddag (09:00 - 12:00) - 1200 kr">Förmiddag (9:00-12:00)</option>
+        <option value="Tidig eftermiddag (12:00 - 15:00) - 1200 kr">Tidig eftermiddag (12:00-15:00)</option>
+        <option value="Under Kalle Anka (15:00 - 16:00) - 1200 kr">Under Kalle Anka (15:00-16:00)</option>
+        <option value="Efter Kalle Anka (16:00 - 18:00) - 2000 kr">Efter Kalle Anka</option>
+        <option value="Kväll (18:00 - 20:00) - 1500 kr">Kväll (18:00 - 20:00) — 1500 kr</option>
+        <option value="Flexibel tid - 1000 kr">Flexibel tid - 1 000 kr (Anpassar efter rutt och era önskemål) </option>
     </select>
 </div>
 
@@ -157,7 +175,7 @@
                 <button type="submit" class="btn">Skicka förfrågan till Tomten</button>
             </form>
         </div>
--->
+
         <h2>Varför välja Tomten i Uppsala?</h2>
         <div class="features">
             <div class="feature-card">
