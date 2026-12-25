@@ -95,23 +95,79 @@
                     <input type="text" id="adress" name="adress" required placeholder="Storgatan 12">
                 </div>
 
-/* Antal barn */
-/* 3. Script som visar rätt antal barn */
-<script>
-    document.getElementById('antal-barn').addEventListener('change', function() {
-        const antal = parseInt(this.value) || 0;
-        const allaBarnFalt = document.querySelectorAll('.barn-falt');
+    <!-- 1. Välj antal barn  -->
+    <div>
+        <label for="antal-barn" class="block text-sm font-semibold mb-2">Antal barn vid firandet</label>
+        <select id="antal-barn" name="antal-barn" required class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white">
+            <option value="">Välj antal...</option>
+            <option value="1">1 barn</option>
+            <option value="2">2 barn</option>
+            <option value="3">3 barn</option>
+            <option value="4">4 barn</option>
+            <option value="5">5 barn</option>
+            <option value="6">6 barn</option>
+        </select>
+    </div>
+
+    <!-- 2. Behållare för barnens fält (visas automatiskt) -->
+    <div id="barn-container" class="space-y-4">
         
-        allaBarnFalt.forEach(falt => {
-            const barnNummer = parseInt(falt.getAttribute('data-barn'));
-            if (barnNummer <= antal) {
-                falt.classList.remove('hidden');
-            } else {
-                falt.classList.add('hidden');
-            }
-        });
-    });
-</script>
+        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="1">
+            <h4 class="font-bold text-sm text-slate-700">Barn 1</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" name="barn_1_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_1_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_1_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+            </div>
+        </div>
+
+        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="2">
+            <h4 class="font-bold text-sm text-slate-700">Barn 2</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" name="barn_2_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_2_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_2_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+            </div>
+        </div>
+
+        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="3">
+            <h4 class="font-bold text-sm text-slate-700">Barn 3</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" name="barn_3_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_3_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_3_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+            </div>
+        </div>
+
+        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="4">
+            <h4 class="font-bold text-sm text-slate-700">Barn 4</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" name="barn_4_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_4_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_4_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+            </div>
+        </div>
+
+        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="5">
+            <h4 class="font-bold text-sm text-slate-700">Barn 5</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" name="barn_5_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_5_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_5_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+            </div>
+        </div>
+
+        <div class="barn-falt hidden p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-3" data-barn="6">
+            <h4 class="font-bold text-sm text-slate-700">Barn 6</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <input type="text" name="barn_6_namn" placeholder="Namn" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_6_alder" placeholder="Ålder" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+                <input type="text" name="barn_6_intresse" placeholder="Intresse / önskemål" class="px-3 py-2 rounded-lg border border-slate-200 bg-white">
+            </div>
+        </div>
+
+    </div>
+
 
 
 /* Husdjur i hemmet */
@@ -203,5 +259,23 @@
         <p>&copy; Tomten i Uppsala (tomteniuppsala.se). Alla rättigheter förbehållna.</p>
     </footer>
 
+<!-- 3. Script som visar rätt antal barn -->
+<script>
+    document.getElementById('antal-barn').addEventListener('change', function() {
+        const antal = parseInt(this.value) || 0;
+        const allaBarnFalt = document.querySelectorAll('.barn-falt');
+        
+        allaBarnFalt.forEach(falt => {
+            const barnNummer = parseInt(falt.getAttribute('data-barn'));
+            if (barnNummer <= antal) {
+                falt.classList.remove('hidden');
+            } else {
+                falt.classList.add('hidden');
+            }
+        });
+    });
+</script>
+
+        
 </body>
 </html>
