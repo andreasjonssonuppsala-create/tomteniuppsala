@@ -40,15 +40,32 @@
         <h2>Boka årets mest magiska möte</h2>
         <p>Har ni svårt att bestämma vem som ska klä ut sig och "köpa tidningen" i år? Slipp stressen och låt mig ta hand om det! Som erfaren och engagerad jultomte är jag redo att skapa oförglömliga stunder för både stora och små under julfirandet i Uppsala.</p>
         
-        <p>Med en genuin tomteupplevelse – fylld med värme, glada skratt och julklappar – ser jag till att julstämningen blir på topp. Priset är <strong>från 1000 kr</strong> för ett besök som tar <strong>cirka 20 minuter</strong>, vilket är alldeles lagom för att hinna med allt det viktiga:</p>
+        <p>Med en genuin tomteupplevelse – fylld med värme, glada skratt och julklappar – ser jag till att julstämningen blir på topp. Priset är <strong>från 1000 kr</strong> för ett besök. Tomten sätter av <strong>20 minuter</strong>, vilket är alldeles lagom för att hinna med allt det viktiga:</p>
         
         <ul>
             <li><strong>Tomten knackar på dörren</strong> och sprider julens magi direkt när han stiger in.</li>
-            <li><strong>Hälsar personligt</strong> på barnen och hela familjen.</li>
             <li><strong>Utdelning av julklappar</strong> ur tomtesäcken.</li>
             <li><strong>Gott om tid för fotografering</strong> så ni får ett minne för livet.</li>
         </ul>
 
+        <div class="form-box">
+            <h3>Skriv till tomten</h3>
+            <p>Nu laddar tomten för nästa julafton. Bokningsformuläret är stängt, men du kan skicka ett meddelande till tomten. Bokningsformuläret öppnar i mitten av november.</p>
+            
+            <form name="meddelande" method="POST" action="/tack.html" netlify>
+                <input type="hidden" name="form-name" value="tomtebokning" />
+                
+                <div class="form-group">
+                    <label for="meddelande">Ditt meddelande till tomten</label>
+                    <textarea id="meddelande" name="meddelande" rows="4" ></textarea>
+                </div>
+
+                <button type="submit" class="btn">Skicka fråga till Tomten</button>
+            </form>
+        </div>
+-->
+        
+<!-- 
         <div class="form-box">
             <h3>Bokningsförfrågan julafton</h3>
             <p><strong>Status just nu:</strong> Tomtens schema för julafton är nu <strong>helt fullbokat</strong>! Du är varmt välkommen att skicka in en intresseanmälan till min reservlista nedan (1 000 kr) – om en familj skulle behöva lämna återbud hör jag av mig till dig direkt om din adress passar in i rutten.</p>
@@ -76,13 +93,13 @@
                     <input type="text" id="adress" name="adress" required placeholder="Storgatan 12">
                 </div>
 
-<!-- Antal barn -->
+/* Antal barn */
 <div class="form-group">
     <label for="antal_barn">Antal barn vid besöket</label>
     <input type="number" id="antal_barn" name="antal_barn" min="1" max="15" required placeholder="T.ex. 2">
 </div>
 
-<!-- Husdjur i hemmet -->
+/* Husdjur i hemmet */
 <div class="form-group">
     <label>Finns det husdjur i hemmet? (Kryssa i de som stämmer)</label>
     <div style="margin-top: 0.4rem;">
@@ -98,7 +115,7 @@
     </div>
 </div>
 
-<!-- Gratis godis från tomten -->
+/* Gratis godis från tomten */
 <div class="form-group">
     <label for="godis">Tomten bjuder på en liten godispåse till familjen – går det bra?</label>
     <select id="godis" name="godis" required>
@@ -110,7 +127,7 @@
     </select>
 </div>
 
- <!-- Extra liten klapp (spel, målarbok etc.) -->
+ /* Extra liten klapp (spel, målarbok etc.) */
 <div class="form-group">
     <label for="extra_klapp">Ibland har Tomten med sig ett litet extra paket till barnen – går det bra?</label>
     <select id="extra_klapp" name="extra_klapp" required>
@@ -141,7 +158,7 @@
                 <button type="submit" class="btn">Skicka förfrågan till Tomten</button>
             </form>
         </div>
-
+-->
         <h2>Varför välja Tomten i Uppsala?</h2>
         <div class="features">
             <div class="feature-card">
